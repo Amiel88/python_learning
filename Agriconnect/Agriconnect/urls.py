@@ -1,11 +1,11 @@
 
 from django.contrib import admin
-from django.urls import path
-from myapp.views import hello
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', hello, name='hello'),
+    path('', include('myapp.urls')),
+
 ]
 
 

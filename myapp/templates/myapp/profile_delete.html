@@ -1,0 +1,17 @@
+{% for u in users %}
+<tr>
+<td>{{ u.username }}</td>
+<td>{{ u.email }}</td>
+<td>
+{% if u.profile %}
+&#10003; <a href="{% url 'profile_detail' u.profile.pk %}">View</a>
+{% else %}
+&#10007; <a href="{% url 'profile_create' u.id %}">Create</a>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td>No users yet. Add some in the admin.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
